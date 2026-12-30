@@ -52,7 +52,7 @@ def local_candidates(topic: str, ev: list[dict]) -> list[dict]:
 def gemini_candidates(topic: str, ev: list[dict]) -> list[dict]:
     from google import genai
     cfg = settings()
-    client = genai.Client(api_key=cfg.gemini_api_key)
+    client = genai.Client(api_key=cfg.gemini_api_key,http_options={"retry_options": {"attempts": 4}})
     compact = [{**{k:e[k] for k in ("chunk_id","paper_id","title","filename","page_number")},
                 "passage":e["content"][:1000]} for e in ev]
     prompt = f'''Use only the evidence below. Do not claim global novelty. Return JSON only:
