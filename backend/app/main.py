@@ -36,7 +36,7 @@ def startup():
     require_strong_secret()
     init_db()
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health(): return {"status":"ok", "provider":cfg.llm_provider, "embedding_model":cfg.embedding_model, "gemini_available":bool(cfg.gemini_api_key)}
 
 @app.post("/api/auth/register")
